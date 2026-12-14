@@ -1,0 +1,4 @@
+#!/bin/sh
+# btop in the rice's colours; plain `btop` keeps your normal settings
+d="$HOME/.config/sway/btop"
+exec kitty -o confirm_os_window_close=0 --class btop-float btop --config "$d/btop.conf" --themes-dir "$d"

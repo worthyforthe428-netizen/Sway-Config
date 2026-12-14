@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# (Re)starts the rice's helpers; runs at login and on every sway reload.
+d="$HOME/.config/sway"
+pkill -x waybar; pkill -x mako; pkill -x swayidle; pkill -x sway-slide
+pkill -f "^/usr/bin/python3 $d/scripts/dwindle"
+while pgrep -x 'waybar|mako|swayidle|sway-slide' >/dev/null && (( n++ < 20 )); do sleep 0.1; done
+waybar -c "$d/waybar/config.jsonc" -s "$d/waybar/style.css" &
+mako -c "$d/mako.conf" &
+"$d/scripts/dwindle" &
+# workspace slide animation; the number is the speed (20 slow, 30 normal, 45 fast)
+"$d/scripts/sway-slide" daemon "$d/art/seal.jpg" 30 &
+# lock at 10 min, screen off at 11, suspend at 20 on battery
+swayidle -w \
+    timeout 600 "$d/scripts/lock" \
+    timeout 660 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    timeout 1200 'grep -q 0 /sys/class/power_supply/ADP0/online && systemctl suspend' \
+    before-sleep "$d/scripts/lock" \
+    lock "$d/scripts/lock" &
+a=/usr/libexec/kf6/polkit-kde-authentication-agent-1   # password prompts for admin actions
+[ -x $a ] && ! pgrep -f "^$a" >/dev/null && $a &
+wait

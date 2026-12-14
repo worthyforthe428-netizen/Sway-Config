@@ -1,0 +1,38 @@
+  SEAL / SWAY                                q to close
+
+  APPS
+  SUPER + W .............. firefox
+  SUPER + ENTER (or T) ... kitty
+  SUPER + SPACE (or D) ... app launcher
+  SUPER + C .............. code editor (nvim)
+  SUPER + E .............. files
+  CTRL + SHIFT + ESC ..... btop
+  CTRL + ALT + V ......... audio settings
+
+  TOOLS
+  SUPER + SHIFT + S ...... screenshot a region
+  PRINT .................. screenshot the screen
+  SUPER + N .............. bring back last notification
+  CTRL + ALT + C ......... clear notifications
+  SUPER + L .............. lock
+  CTRL + ALT + DEL ....... power menu (log out is here)
+  SUPER + SHIFT + C ...... reload sway
+
+  WINDOWS
+  SUPER + Q .............. close
+  SUPER + F .............. half size / back to tile
+  SUPER + SHIFT + F ...... fullscreen
+  SUPER + ALT + SPACE .... float / tile
+  SUPER + J .............. flip the split
+  SUPER + P .............. pin a floating window
+  SUPER + arrows ......... move focus
+  SUPER + SHIFT + arrows . move window
+  SUPER + ALT + arrows ... resize window
+  SUPER + drag ........... move (right button: resize)
+
+  WORKSPACES
+  SUPER + 1..0 ........... go to workspace
+  SUPER + SHIFT + 1..0 ... send window there
+  SUPER + ALT + 1..0 ..... take window there
+  CTRL + SUPER + </> ..... previous / next (or SUPER + wheel)
+  SUPER + S .............. scratchpad (ALT: send window)

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# menu apps|power   (running it again closes the open menu)
+pkill -x fuzzel && exit 0
+fz() { fuzzel --config "$HOME/.config/sway/fuzzel.ini" "$@"; }
+case $1 in
+    apps) fz ;;
+    power)
+        case $(printf 'lock\nsuspend\nlog out\nreboot\nshut down' | fz --dmenu --lines 5 --width 18 --prompt 'power> ') in
+            lock)        "$HOME/.config/sway/scripts/lock" ;;
+            suspend)     systemctl suspend ;;
+            'log out')   swaymsg exit ;;
+            reboot)      systemctl reboot ;;
+            'shut down') systemctl poweroff ;;
+        esac ;;
+esac

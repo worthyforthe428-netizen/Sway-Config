@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+"""Hyprland-style dwindle tiling: each new window halves the focused one along
+its longer side (wide -> opens to the right, tall -> opens below)."""
+import i3ipc
+
+
+def retile(ipc, _event=None):
+    con = ipc.get_tree().find_focused()
+    if not con or con.type != "con" or con.nodes or con.fullscreen_mode:
+        return
+    if "on" in (con.floating or "") or con.parent.layout in ("tabbed", "stacked"):
+        return
+    want = "splitv" if con.rect.height > con.rect.width else "splith"
+    if con.parent.layout != want:
+        ipc.command(f"[con_id={con.id}] {want}")
+
+
+ipc = i3ipc.Connection()
+for event in ("window::focus", "window::close", "window::move", "window::floating", "workspace::focus"):
+    ipc.on(event, retile)
+retile(ipc)
+ipc.main()

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# osd vol STEP | bri +-PERCENT | mute | mic: change the setting, then show a small bar
+show() { notify-send -a osd -t 1200 -h "int:value:$2" -h string:x-canonical-private-synchronous:osd "$1"; }
+sink=@DEFAULT_AUDIO_SINK@ src=@DEFAULT_AUDIO_SOURCE@
+case $1 in
+    vol)  wpctl set-mute $sink 0; wpctl set-volume -l 1 $sink "$2" ;;
+    mute) wpctl set-mute $sink toggle ;;
+    mic)
+        wpctl set-mute $src toggle
+        if wpctl get-volume $src | grep -q MUTED; then show "MIC off" 0; else show "MIC on" 100; fi
+        exit ;;
+    bri)
+        # through logind, so it needs neither root nor brightnessctl
+        b=/sys/class/backlight/intel_backlight; max=$(<$b/max_brightness)
+        pct=$(( ($(<$b/brightness) * 100 + max / 2) / max + $2 ))
+        (( pct < 2 )) && pct=2; (( pct > 100 )) && pct=100
+        busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto \
+            org.freedesktop.login1.Session SetBrightness ssu backlight intel_backlight $(( pct * max / 100 ))
+        show "BRI ${pct}%" "$pct"; exit ;;
+esac
+v=$(wpctl get-volume $sink); pct=$(awk '{printf "%d", $2*100+.5}' <<<"$v")
+if [[ $v == *MUTED* ]]; then show "VOL muted" 0; else show "VOL ${pct}%" "$pct"; fi

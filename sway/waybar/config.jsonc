@@ -1,0 +1,74 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "margin-top": 12,
+    "margin-left": 12,
+    "margin-right": 12,
+    "spacing": 0,
+    "modules-left": ["custom/logo", "sway/workspaces", "sway/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "cpu", "temperature", "memory", "disk", "network", "pulseaudio", "battery", "custom/power"],
+
+    "custom/logo": { "format": "(●)", "tooltip": false, "on-click": "~/.config/sway/scripts/menu apps" },
+    "sway/workspaces": {
+        "format": "{name}",
+        "disable-scroll-wraparound": true,
+        "persistent-workspaces": { "1": [], "2": [], "3": [], "4": [], "5": [] }
+    },
+    "sway/window": { "format": "{title}", "max-length": 24 },
+    "clock": {
+        "format": "{:%H:%M  %a %d %b}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": { "format": { "today": "<span background='#a5d0ff' color='#222c33'>{}</span>" } }
+    },
+    "tray": { "icon-size": 16, "spacing": 8 },
+
+    // system monitor: click any of these for btop
+    "cpu": {
+        "format": "CPU {icon0}{icon1}{icon2}{icon3}{icon4}{icon5}{icon6}{icon7}{icon8}{icon9}{icon10}{icon11} {usage:2}%",
+        "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+        "interval": 2,
+        "states": { "high": 85 },
+        "on-click": "~/.config/sway/scripts/top"
+    },
+    "temperature": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 90,
+        "format": "{temperatureC}°",
+        "interval": 3,
+        "on-click": "~/.config/sway/scripts/top"
+    },
+    "memory": {
+        "format": "RAM {percentage}%",
+        "interval": 3,
+        "states": { "high": 85 },
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB\nswap {swapUsed:0.1f} GiB",
+        "on-click": "~/.config/sway/scripts/top"
+    },
+    "disk": { "paths": ["/"], "format": "SSD {percentage_used}%", "interval": 60, "tooltip-format": "{free} free of {total}" },
+
+    "network": {
+        "format-wifi": "NET {signalStrength}%",
+        "format-ethernet": "NET eth",
+        "format-disconnected": "NET --",
+        "interval": 3,
+        "tooltip-format-wifi": "{essid}  {ipaddr}\ndown {bandwidthDownBytes}  up {bandwidthUpBytes}",
+        "tooltip-format-ethernet": "{ifname}  {ipaddr}\ndown {bandwidthDownBytes}  up {bandwidthUpBytes}",
+        "on-click": "nm-connection-editor"
+    },
+    "pulseaudio": {
+        "format": "VOL {volume}%",
+        "format-muted": "VOL --",
+        "on-click": "pavucontrol",
+        "on-click-right": "~/.config/sway/scripts/osd mute"
+    },
+    "battery": {
+        "format": "BAT {capacity}%",
+        "format-charging": "BAT {capacity}%+",
+        "format-full": "BAT full",
+        "states": { "low": 25, "critical": 10 }
+    },
+    "custom/power": { "format": "[x]", "tooltip": false, "on-click": "~/.config/sway/scripts/menu power" }
+}

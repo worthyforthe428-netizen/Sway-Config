@@ -1,0 +1,9 @@
+#!/bin/sh
+pidof swaylock >/dev/null && exit 0
+exec swaylock -f -i "$HOME/.config/sway/art/seal.jpg" -s fill \
+    --font "Departure Mono" --indicator-radius 90 --indicator-thickness 6 \
+    --inside-color 222c33cc --ring-color 71828d --line-color 00000000 --separator-color 00000000 \
+    --key-hl-color a5d0ff --bs-hl-color b0bfc8 --text-color f6fbff \
+    --inside-ver-color 222c33cc --ring-ver-color b0bfc8 --text-ver-color f6fbff --line-ver-color 00000000 \
+    --inside-wrong-color 222c33cc --ring-wrong-color ff9f9b --text-wrong-color ff9f9b --line-wrong-color 00000000 \
+    --inside-clear-color 222c33cc --ring-clear-color f0dcb4 --text-clear-color f6fbff --line-clear-color 00000000
