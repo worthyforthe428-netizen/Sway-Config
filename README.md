@@ -1,1 +1,2 @@
-# Sway-Config
+# Sway-Dotfiles
+My Sway dotfiles
