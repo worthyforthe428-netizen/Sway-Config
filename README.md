@@ -1,2 +1,2 @@
 # Sway-Dotfiles
-My Sway dotfiles
+My Sway dotfiles.
